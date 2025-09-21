@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Inventory Information</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="title-banner">
+    <h1>Inventory Information</h1>
+  </div>
+
+  <div class="container">
+
+    <!-- Inventory Parameters -->
+    <h2 class="section-title">Inventory Parameters</h2>
+    <table id="inventoryTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Option Number</th>
+          <th>Options</th>
+          <th>At System Launch</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- Country & Site Shipment Info -->
+    <h2 class="section-title">Country and Site Shipment Info</h2>
+    <table id="countryTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>ISO Code</th>
+          <th>Site Number Range</th>
+          <th>IWR Translation</th>
+          <th>Age Collection</th>
+          <th>Min Age</th>
+          <th>Max Age</th>
+          <th>Year of Birth Format</th>
+          <th>Custom Age Definition</th>
+          <th>Gender Collection</th>
+          <th>Shipment Window</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addCountryRow" class="btn small">+ Add Row</button>
+
+    <!-- Depot -->
+    <h2 class="section-title">Depot</h2>
+    <table id="depotTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Depot ID</th>
+          <th>Depot Location & Displayed Name</th>
+          <th>Depot Type</th>
+          <th>Ships to Sites (Country)</th>
+          <th>Ships to Depots (Depot ID)</th>
+          <th>Receives Returns (Countries)</th>
+          <th>Drug Release Method</th>
+          <th>Integration</th>
+          <th>Depot Address</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addDepotRow" class="btn small">+ Add Row</button>
+
+    <!-- Prediction Details -->
+    <h2 class="section-title">Prediction Details</h2>
+    <table id="predictionTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Kit Type ID</th>
+          <th>Unblinded Kit Type Description</th>
+          <th>Blinded Kit Type Description</th>
+          <th>Request Type</th>
+          <th>Kit Blind</th>
+          <th>Blinding Group</th>
+          <th>Supply Duration</th>
+          <th>Short Window</th>
+          <th>Long Window</th>
+          <th>Contents of Kit Type</th>
+          <th>Temp Sensitivity</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addPredictionRow" class="btn small">+ Add Row</button>
+
+    <!-- DNI/DNS/DND -->
+    <h2 class="section-title">DNI / DNS / DND</h2>
+    <table id="dniTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Kit Type ID</th>
+          <th>Unblinded Kit Type Description</th>
+          <th>Do Not Include (# Days from Expiry)</th>
+          <th>Do Not Ship (# Days from Expiry)</th>
+          <th>Do Not Dispense (# Days from Expiry)</th>
+          <th>Manual Shipment to Site Min</th>
+          <th>Manual Shipment to Site Max</th>
+          <th>Manual Shipment to Depot Min</th>
+          <th>Manual Shipment to Depot Max</th>
+          <th>Maintain PSU Full Block</th>
+          <th>Minimum Kits When Ordering</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addDniRow" class="btn small">+ Add Row</button>
+
+    <!-- Threshold Levels -->
+    <h2 class="section-title">Threshold Levels</h2>
+    <table id="thresholdTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Enrollment Activity Level</th>
+          <th>Kit Type to Resupply</th>
+          <th>Initial Shipment Quantity</th>
+          <th>Minimum Threshold Level</th>
+          <th>Maximum Threshold Level</th>
+          <th>Predictive Value (PV)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addThresholdRow" class="btn small">+ Add Row</button>
+
+    <!-- Low Depot Alert Levels -->
+    <h2 class="section-title">Low Depot Alert Levels</h2>
+    <table id="lowDepotTable" class="data-table">
+      <thead>
+        <tr>
+          <th>Depot ID</th>
+          <th>Kit Type ID</th>
+          <th>Unblinded Kit Type Description</th>
+          <th>Low Depot Inventory Alert Level</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <button id="addLowDepotRow" class="btn small">+ Add Row</button>
+
+    <div class="footer-buttons">
+      <button id="saveBtn" class="btn primary">Save</button>
+      <button id="exportPdfBtn" class="btn pdf">Export PDF</button>
+    </div>
+  </div>
+
+  <script src="inventory.js"></script>
+
+<!-- Go to Patient Information -->
+<div class="goto-container">
+  <button onclick="window.location.href='patient.html'" class="btn accent">Go to Patient Information</button>
+</div>
+    <div class="goto-container">
+      <button onclick="window.location.href='index.html'" class="btn accent">⬅ Back to Main Page</button>
+    </div>
+
+</html>
+
+</body>

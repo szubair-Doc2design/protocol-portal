@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Protocol Extraction</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-left">
+      <img id="company-logo" src="logo.png" alt="Company Logo">
+    </div>
+  </div>
+
+  <div class="title-banner">
+    <h1>Protocol Extraction</h1>
+  </div>
+
+  <div class="container">
+    <form id="uploadForm" class="upload-form">
+      <input type="file" id="fileInput" accept=".json" />
+      <button id="uploadBtn" class="btn primary" type="submit">Upload JSON</button>
+    </form>
+
+    <p id="successMessage" class="success-message" style="display:none;">✅ JSON uploaded successfully!</p>
+
+    <!-- Protocol Info -->
+    <section id="result" class="panel" style="display:none;">
+      <div class="panel-header">
+        <div class="panel-title">Protocol Information</div>
+        <div class="panel-actions">
+          <div class="panel-controls">
+            <button id="expandAllBtn" class="btn small" type="button">Expand All</button>
+            <button id="collapseAllBtn" class="btn small" type="button">Collapse All</button>
+          </div>
+          <button class="panel-toggle" type="button">[+]</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="protocol-content"></div>
+      </div>
+    </section>
+
+    <!-- Visit Schedule -->
+    <section id="visit-section" class="panel" style="display:none;">
+      <div class="panel-header">
+        <div class="panel-title">Visit Schedule</div>
+        <div class="panel-actions">
+          <button class="panel-toggle" type="button">[+]</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="visit-table" class="table-container"></div>
+      </div>
+    </section>
+
+    <!-- Unscheduled Visit Logic -->
+    <section id="unscheduled-section" class="panel" style="display:none;">
+      <div class="panel-header">
+        <div class="panel-title">Unscheduled Visit Logic</div>
+        <div class="panel-actions">
+          <button class="panel-toggle" type="button">[+]</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="unscheduled-content"></div>
+      </div>
+    </section>
+
+    <!-- Export options -->
+    <div id="footer-buttons" class="footer-buttons" style="display:none;">
+      <button id="downloadExcelBtn" class="btn excel" type="button">Download Excel</button>
+      <button id="downloadPdfBtn" class="btn pdf" type="button">Export to PDF</button>
+      <button id="emailBtn" class="btn email" type="button">Send Email</button>
+      <button id="printViewBtn" class="btn print" type="button">Print View</button>
+    </div>
+
+    <!-- Go to Inventory -->
+    <div class="goto-container" style="display:none;" id="gotoContainer">
+      <button id="gotoInventory" class="btn accent" type="button">Go to Inventory Information</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
